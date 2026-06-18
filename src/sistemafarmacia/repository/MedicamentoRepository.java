@@ -5,7 +5,10 @@ import sistemafarmacia.domain.Medicamento;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MedicamentoRepository {
 
@@ -38,5 +41,43 @@ public class MedicamentoRepository {
         }
 
     }
+
+    public List<Medicamento> listarMedicamentos(){
+        List<Medicamento> medicamentos = new ArrayList<>();
+
+        String sql = "SELECT * FROM medicamentos";
+
+        try {
+            Connection conn = ConnectionFactory.getConnection();
+
+            PreparedStatement stmt = conn.prepareStatement(sql);
+
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()){
+                Medicamento medicamento = new Medicamento(
+                        rs.getInt("id"),
+                        rs.getString("nome"),
+                        rs.getString("fabricante"),
+                        rs.getString("categoria"),
+                        rs.getDouble("preco"),
+                        rs.getInt("quantidade"),
+                        rs.getBoolean("disponivel")
+                );
+
+                medicamentos.add(medicamento);
+            }
+
+            rs.close();
+            stmt.close();
+            conn.close();
+
+        } catch (SQLException e){
+            throw new RuntimeException(e);
+        }
+        return medicamentos;
+    }
+
+
 
 }
