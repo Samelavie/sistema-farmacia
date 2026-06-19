@@ -145,4 +145,42 @@ public class MedicamentoRepository {
 
     }
 
+    public void saidaEstoque (int id, int quantidade){
+
+        Medicamento medicamento = buscarMedicamento(id);
+
+        if (medicamento == null){
+            System.out.println("Medicamento não encontrado.");
+
+            return;
+        }
+
+        if (medicamento.getQuantidade() < quantidade){
+            System.out.println("Estoque insuficiente.");
+
+            return;
+        }
+
+        String sql = "UPTADE medicamentos" + "SET quantidade = quantidade - ?" + "WHERE id = ?";
+
+        try {
+            Connection conn = ConnectionFactory.getConnection();
+
+            PreparedStatement stmt = conn.prepareStatement(sql);
+
+            stmt.setInt(1, quantidade);
+            stmt.setInt(2, id);
+
+            stmt.executeUpdate();
+            System.out.println("Saída de estoque realizada!");
+
+            stmt.close();
+            conn.close();
+
+        } catch (SQLException e){
+            throw new RuntimeException(e);
+        }
+
+    }
+
 }
