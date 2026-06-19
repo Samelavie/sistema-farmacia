@@ -183,4 +183,83 @@ public class MedicamentoRepository {
 
     }
 
+    public void removerMedicamento(int id){
+
+        Medicamento medicamento = buscarMedicamento(id);
+
+        if (medicamento == null){
+            System.out.println("Medicamento não encontrada.");
+
+            return;
+        }
+
+        String sql = "DELETE FROM medicamentos WHERE id = ?";
+
+        try {
+            Connection conn = ConnectionFactory.getConnection();
+
+            PreparedStatement stmt = conn.prepareStatement(sql);
+
+            stmt.setInt(1, id);
+            stmt.executeUpdate();
+            System.out.println("Medicamento removido com sucesso!");
+
+            stmt.close();
+            conn.close();
+
+        } catch (SQLException e){
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    public void registrarVenda (int id, int quantidadeVendida){
+
+        Medicamento medicamento = buscarMedicamento(id);
+
+        if (medicamento == null){
+            System.out.println("Medicamento não encontrado.");
+
+            return;
+        }
+
+        if (medicamento.getQuantidade() < quantidadeVendida){
+            System.out.println("Estoque insuficiente.");
+
+            return;
+        }
+
+        double valorTotal = medicamento.getPreco() * quantidadeVendida;
+
+        String sql = """
+                UPDATE medicamentos
+                SET quantidade = quantidade - ?
+                WHERE id = ?
+                """;
+
+        try {
+            Connection conn = ConnectionFactory.getConnection();
+
+            PreparedStatement stmt = conn.prepareStatement(sql);
+
+            stmt.setInt(1, quantidadeVendida);
+            stmt.setInt(2, id);
+            stmt.executeUpdate();
+
+            System.out.println();
+            System.out.println("Venda registrada!");
+            System.out.println();
+            System.out.println("Medicamento: " + medicamento.getNome());
+            System.out.println("Quantidade vendida: " + quantidadeVendida);
+            System.out.println("Valor total: R$ " + valorTotal);
+
+            stmt.close();
+            conn.close();
+
+        } catch (SQLException e){
+            throw new RuntimeException(e);
+        }
+
+    }
+
 }
