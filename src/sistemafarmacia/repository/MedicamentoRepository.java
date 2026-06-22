@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import sistemafarmacia.domain.Venda;
 
 public class MedicamentoRepository {
 
@@ -246,7 +247,10 @@ public class MedicamentoRepository {
             stmt.setInt(2, id);
             stmt.executeUpdate();
 
-            salvarVenda(id, quantidadeVendida, valorTotal);
+            Venda venda = new Venda(0, id, quantidadeVendida, valorTotal, null);
+            VendaRepository vendaRepository = new VendaRepository();
+            vendaRepository.salvarVenda(venda);
+
 
             System.out.println();
             System.out.println("Venda registrada!");
@@ -260,38 +264,6 @@ public class MedicamentoRepository {
 
         } catch (SQLException e){
             throw new RuntimeException(e);
-        }
-
-    }
-
-    public void salvarVenda(int medicamentoId, int quantidade, double valorTotal){
-
-        String sql = """
-                INSERT INTO vendas (
-                medicamento_id,
-                quantidade,
-                valor_total
-                )
-                VALUES (?,?,?)
-                """;
-
-        try {
-            Connection conn = ConnectionFactory.getConnection();
-
-            PreparedStatement stmt = conn.prepareStatement(sql);
-
-            stmt.setInt(1, medicamentoId);
-            stmt.setInt(2, quantidade);
-            stmt.setDouble(3, valorTotal);
-            stmt.executeUpdate();
-
-            stmt.close();
-            conn.close();
-
-        }
-        catch (SQLException e){
-            throw new RuntimeException(e);
-
         }
 
     }
