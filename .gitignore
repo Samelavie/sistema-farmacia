@@ -1,30 +1,11 @@
-### IntelliJ IDEA ###
+.idea/
+target/
 out/
-!**/src/main/**/out/
-!**/src/test/**/out/
-.kotlin
 
-### Eclipse ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
+*.iml
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
+*.class
 
-### VS Code ###
-.vscode/
+*.log
 
-### Mac OS ###
-.DS_Store
+.env
