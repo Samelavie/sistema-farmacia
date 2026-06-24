@@ -10,6 +10,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import sistemafarmacia.domain.Venda;
+import java.text.NumberFormat;
+import java.util.Locale;
 
 public class MedicamentoRepository {
 
@@ -251,13 +253,14 @@ public class MedicamentoRepository {
             VendaRepository vendaRepository = new VendaRepository();
             vendaRepository.salvarVenda(venda);
 
+            NumberFormat formato = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
 
             System.out.println();
             System.out.println("Venda registrada!");
             System.out.println();
             System.out.println("Medicamento: " + medicamento.getNome());
             System.out.println("Quantidade vendida: " + quantidadeVendida);
-            System.out.println("Valor total: R$ " + valorTotal);
+            System.out.println("Valor total: " + formato.format(valorTotal));
 
             stmt.close();
             conn.close();

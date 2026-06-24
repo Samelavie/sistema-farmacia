@@ -62,12 +62,17 @@ public class Venda {
 
     @Override
     public String toString() {
-        return "Venda{" +
-                "id=" + id +
-                ", medicamentoId=" + medicamentoId +
-                ", quantidade=" + quantidade +
-                ", valorTotal=" + valorTotal +
-                ", dataVenda='" + dataVenda + '\'' +
-                '}';
+        return """
+                ====================
+                
+                Venda: %d
+                Medicamento ID: %d
+                Quantidade: %d
+                Valor Total: R$ %.2f
+                Data: %s
+                
+                ====================
+                """
+                .formatted(id, medicamentoId, quantidade, valorTotal, dataVenda);
     }
 }

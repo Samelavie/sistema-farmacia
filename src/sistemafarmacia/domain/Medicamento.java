@@ -1,5 +1,8 @@
 package sistemafarmacia.domain;
 
+import java.text.NumberFormat;
+import java.util.Locale;
+
 public class Medicamento {
     private int id;
     private String nome;
@@ -86,14 +89,22 @@ public class Medicamento {
 
     @Override
     public String toString() {
-        return "Medicamento{" +
-                "id=" + id +
-                ", nome='" + nome + '\'' +
-                ", fabricante='" + fabricante + '\'' +
-                ", categoria='" + categoria + '\'' +
-                ", preco=" + preco +
-                ", quantidade=" + quantidade +
-                ", disponivel=" + disponivel +
-                '}';
+
+        NumberFormat formato = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
+
+        return """
+                ====================
+                
+                ID: %d
+                Nome: %s
+                Fabricante: %s
+                Categoria: %s
+                Preço: %s
+                Quantidade: %d
+                Disponível: %s
+                
+                ====================
+                """
+                .formatted(id, nome, fabricante, categoria, formato.format(preco), quantidade, disponivel);
     }
 }
